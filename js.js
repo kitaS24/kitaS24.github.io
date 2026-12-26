@@ -88,9 +88,13 @@ $("#ButtonMyArticles").click(function e(){
 $("#ButtonJsGames").click(function e(){
     window.location.href = "pages/games/all_games.html";
 });
-
+/*
 $("#ButtonLinux").click(function e(){
     window.location.href = "index2.html";
+});
+*/
+$("#ButtonMusic").click(function e(){
+    document.getElementById("content").src =  "pages/music.html";
 });
 
 $("#ButtonShoutbox").click(function e(){
@@ -218,7 +222,7 @@ if(detectMob() || detectMob2()){
         "It starts with...",
         "But in the end, it doesn't even matter",
         "Can it run Doom?",
-        "Fix 1 bug, get 20 new instead",
+        "yet another message",
         "This message changes with each page load",
         "\"You wouldn't download a car.\"",
         "Sam, is everything going by plan?",
@@ -255,4 +259,81 @@ if(detectMob() || detectMob2()){
     if(Arr[x] == "HALF-LIFE") {
         $("#head-scroll").css("color", "#fb7e14");
     }
+}
+
+
+//special
+
+
+class Particle{
+
+    constructor(x,y,z){
+        this.pos={x:x,y:y,z:z};
+    }
+
+    draw(vx,vy,c,img,tps,csx,csy,s){
+        this.pos.x += vx/tps/this.pos.z;
+        this.pos.y += vy/tps/this.pos.z;
+
+        c.drawImage(img, Math.round(this.pos.x*csx-(s/2)), Math.round(this.pos.y),s/this.pos.z,s/this.pos.z);
+
+        if(this.pos.y >csy){
+            this.pos.y = -s;
+        }
+    }
+
+};
+
+
+const canvas = document.getElementById("special-canvas");
+const ctx = canvas.getContext("2d");
+
+let img = new Image();
+img.src = "bgs/snow1.png";
+
+let img2 = new Image();
+img2.src = "bgs/snow2.png";
+
+let wind = 0;
+let windFrame = 0;
+setInterval(() => {
+wind = Math.random()*0.125-0.0625;
+},5000);
+
+
+img.onload = function () {
+    let a = [];
+    //for (let i = 0; i < 200; i++) {
+    //    a.push(new Particle(Math.random()-0.5,-1,Math.random()*3+1));
+    //}
+
+    setInterval(() => {
+        if(a.length<100){
+            a.push(new Particle(Math.random(),-256,Math.random()*0.5+1));
+        }},50);
+        setInterval(() => {
+        if(a.length<300){
+            a.push(new Particle(Math.random(),-256,Math.random()*0.5+1));
+        }},200);
+
+    setInterval(() => {
+
+
+        windFrame +=(wind-windFrame)*0.1;
+
+
+        ctx.canvas.width  = window.innerWidth;
+        ctx.canvas.height = window.innerHeight;
+
+        ctx.rect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "black";
+        ctx.fill();
+
+
+        
+
+        for (let i = 0; i < a.length; i++) {
+            a[i].draw(windFrame,100,ctx,(i&1)?img2:img,60,window.innerWidth,window.innerHeight,256);
+        }
+    }, 16.66);
 }

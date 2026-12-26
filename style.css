@@ -60,7 +60,7 @@ html{
 #ButtonMyArticles{background-position: 0 -96px;}
 #ButtonJsGames{background-position: 0 -128px;}
 #ButtonLinks{background-position: 0 -160px;}
-#ButtonLinux{background-position: 0 -192px;}
+#ButtonMusic{background-position: 0 -192px;}
 #ButtonShoutbox{background-position: 0 -224px;}
 
 #ButtonShoutbox{
@@ -291,4 +291,24 @@ html{
     background-color: #335;
     color:#fff;
     font-size: 20px;
+}
+
+
+
+#special-canvas{
+    position: absolute;
+    left:0px;
+    top:0px;
+    height:100vh;
+    width:100vw;
+
+
+    image-rendering: optimizeSpeed;             /* Older versions of FF          */
+  image-rendering: -moz-crisp-edges;          /* FF 6.0+                       */
+  image-rendering: -webkit-optimize-contrast; /* Safari                        */
+  image-rendering: -o-crisp-edges;            /* OS X & Windows Opera (12.02+) */
+  image-rendering: pixelated;                 /* Awesome future-browsers       */
+  -ms-interpolation-mode: nearest-neighbor;   /* IE                            */
+
+    z-index: -100;
 }
